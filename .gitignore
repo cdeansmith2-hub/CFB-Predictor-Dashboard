@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+reports/v3_*.csv
+data/raw/odds_api/
+
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
