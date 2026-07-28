@@ -1,623 +1,4369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>CFB Week 1 Plays — 2026</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+CFB Predictor — 2026 Week 1
+</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        max-width: 1500px;
-        margin: 0 auto;
-        padding: 24px;
-        background: #0b1020;
-        color: #f4f6fb;
-    }
 
-    h1 {
-        margin-bottom: 4px;
-    }
+:root {
+    --bg: #090c11;
+    --panel: #111722;
+    --panel2: #171e2b;
+    --border: #293243;
+    --text: #f5f7fb;
+    --muted: #98a3b8;
+    --accent: #78a9ff;
+    --green: #64d89b;
+    --yellow: #ffd166;
+}
 
-    .subtitle {
-        color: #aab2c8;
-        margin-bottom: 28px;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #172032,
+            var(--bg) 36%
+        );
+
+    color: var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.container {
+    width: min(1200px, 94%);
+    margin: auto;
+}
+
+header {
+    padding: 64px 0 28px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1;
+}
+
+.subtitle {
+    color: var(--muted);
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin: 32px 0 48px;
+}
+
+.summary-card {
+    background: rgba(17, 23, 34, .95);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.summary-card span {
+    color: var(--muted);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 6px;
+}
+
+section {
+    margin-bottom: 54px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.section-title p {
+    margin: 5px 0 0;
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--panel),
+            var(--panel2)
+        );
+}
+
+.spread-card {
+    border-top: 3px solid var(--green);
+}
+
+.total-card {
+    border-top: 3px solid var(--accent);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
+}
+
+.card h3 {
+    margin: 6px 0 0;
+    font-size: 21px;
+}
+
+.badge {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.pick {
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 19px;
+    text-align: right;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.metric-grid.secondary {
+    margin-top: 8px;
+}
+
+.metric-grid div {
+    background: #0d121b;
+    border-radius: 10px;
+    padding: 11px;
+}
+
+.metric-grid span {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+}
+
+.metric-grid strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.reason {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.empty {
+    border: 1px dashed var(--border);
+    padding: 24px;
+    border-radius: 14px;
+    color: var(--muted);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+}
+
+th,
+td {
+    padding: 12px 13px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    text-align: left;
+}
+
+td {
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.note {
+    background: #10151f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+footer {
+    padding: 24px 0 50px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .cards {
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-bottom: 30px;
+        grid-template-columns: 1fr;
     }
 
-    .card {
-        background: #151c31;
-        padding: 18px;
-        border-radius: 10px;
-        min-width: 150px;
+    .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .number {
-        font-size: 28px;
-        font-weight: 700;
-    }
+}
 
-    section {
-        margin-top: 36px;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #151c31;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    th, td {
-        padding: 10px 12px;
-        border-bottom: 1px solid #2a334e;
-        text-align: left;
-        vertical-align: top;
-    }
-
-    th {
-        background: #202943;
-    }
-
-    .footer {
-        margin-top: 40px;
-        color: #8993ad;
-        font-size: 13px;
-    }
-
-    a {
-        color: #a9c5ff;
-    }
 </style>
+
 </head>
 
 <body>
 
-<h1>College Football Betting Board</h1>
+<div class="container">
+
+<header>
+
+<div class="eyebrow">
+CFB Predictor • V6.49 Spread / V6.44 Totals
+</div>
+
+<h1>
+2026 Week 1
+</h1>
 
 <div class="subtitle">
-2026 — Week 1
+Production board • Updated July 27, 2026 at 10:10 PM
+</div>
+
+<div class="summary">
+
+<div class="summary-card">
+<span>Spread Plays</span>
+<strong>21</strong>
+</div>
+
+<div class="summary-card">
+<span>Spread Leans</span>
+<strong>3</strong>
+</div>
+
+<div class="summary-card">
+<span>Total Plays</span>
+<strong>4</strong>
+</div>
+
+<div class="summary-card">
+<span>Extreme Passes</span>
+<strong>49</strong>
+</div>
+
+<div class="summary-card">
+<span>Model Conflicts</span>
+<strong>7</strong>
+</div>
+
+<div class="summary-card">
+<span>No Market</span>
+<strong>2</strong>
+</div>
+
+</div>
+
+</header>
+
+
+<section>
+
+<div class="section-title">
+
+<h2>
+Spread Plays
+</h2>
+
+<p>
+V6.49: both models agree ATS, both edges ≥ 1 point,
+and current market spread is below 24.5.
+</p>
+
 </div>
 
 <div class="cards">
 
-<div class="card">
-<div class="number">23</div>
-PLAY
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Louisville @ Ole Miss</h3>
+            </div>
+
+            <div class="pick">
+                Ole Miss -6.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+6.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+19.89</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+21.22</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>13.39</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+13.39</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+14.72</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>1.33</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Arkansas State @ Memphis</h3>
+            </div>
+
+            <div class="pick">
+                Memphis -10.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+10.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+23.20</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+23.11</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>12.61</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+12.70</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+12.61</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>0.09</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Ohio @ Nebraska</h3>
+            </div>
+
+            <div class="pick">
+                Ohio 23.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+23.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+13.57</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+7.08</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>9.93</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-9.93</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-16.42</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>6.49</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>UNLV @ Hawai&#x27;i</h3>
+            </div>
+
+            <div class="pick">
+                UNLV -1.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>-1.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>-10.09</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-19.74</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>8.59</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-8.59</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-18.24</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>9.65</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Miami @ Stanford</h3>
+            </div>
+
+            <div class="pick">
+                Stanford 23.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>-23.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>-15.29</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-15.11</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>8.21</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+8.21</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+8.39</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>0.18</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Oklahoma State @ Tulsa</h3>
+            </div>
+
+            <div class="pick">
+                Tulsa 12.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>-12.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+5.86</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-5.02</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>7.48</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+18.36</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+7.48</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>10.88</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Tulane @ Duke</h3>
+            </div>
+
+            <div class="pick">
+                Tulane 10.0
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+10.0</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+2.59</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-3.30</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>7.41</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-7.41</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-13.30</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>5.89</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Toledo @ Michigan State</h3>
+            </div>
+
+            <div class="pick">
+                Toledo 11.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+11.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>-4.18</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+4.30</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>7.20</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-15.68</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-7.20</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>8.48</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Oregon State @ Houston</h3>
+            </div>
+
+            <div class="pick">
+                Oregon State 18.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+18.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+12.69</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+13.61</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>4.89</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-5.81</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-4.89</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>0.92</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>North Carolina @ TCU</h3>
+            </div>
+
+            <div class="pick">
+                North Carolina 6.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+6.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+1.97</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-5.46</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>4.53</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-4.53</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-11.96</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>7.43</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Colorado @ Georgia Tech</h3>
+            </div>
+
+            <div class="pick">
+                Georgia Tech -7.0
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+7.0</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+14.63</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+11.35</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>4.35</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+7.63</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+4.35</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>3.28</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Sacramento State @ Eastern Michigan</h3>
+            </div>
+
+            <div class="pick">
+                Sacramento State 8.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+8.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+4.22</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+2.83</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>4.28</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-4.28</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-5.67</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>1.38</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>SMU @ Florida State</h3>
+            </div>
+
+            <div class="pick">
+                Florida State 1.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>-1.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+2.58</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+3.19</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>4.08</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+4.08</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+4.69</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>0.61</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Liberty @ James Madison</h3>
+            </div>
+
+            <div class="pick">
+                James Madison -6.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+6.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+20.88</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+10.23</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>3.73</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+14.38</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+3.73</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>10.65</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Jacksonville State @ North Dakota State</h3>
+            </div>
+
+            <div class="pick">
+                Jacksonville State 7.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+7.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+4.28</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>-4.13</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>3.22</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-3.22</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-11.63</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>8.41</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>NC State @ Virginia</h3>
+            </div>
+
+            <div class="pick">
+                Virginia -5.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+5.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+7.97</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+13.11</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>2.47</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+2.47</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+7.61</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>5.14</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Memphis @ UNLV</h3>
+            </div>
+
+            <div class="pick">
+                UNLV -5.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+5.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+7.85</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+8.88</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>2.35</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+2.35</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+3.38</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>1.03</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Coastal Carolina @ West Virginia</h3>
+            </div>
+
+            <div class="pick">
+                Coastal Carolina 20.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+20.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+15.18</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+19.13</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>1.37</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-5.32</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-1.37</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>3.95</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Washington State @ Washington</h3>
+            </div>
+
+            <div class="pick">
+                Washington State 21.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+21.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+18.78</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+20.18</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>1.32</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-2.72</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-1.32</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>1.40</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>UCLA @ California</h3>
+            </div>
+
+            <div class="pick">
+                California -0.8
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+0.8</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+8.14</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+1.97</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>1.22</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+7.39</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+1.22</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>6.17</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">PLAY</div>
+                <h3>Wyoming @ Colorado State</h3>
+            </div>
+
+            <div class="pick">
+                Wyoming 4.0
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+4.0</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+2.90</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+2.52</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>1.10</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-1.10</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-1.48</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>0.38</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, both models &gt;= 1.0-point edge, normal spread regime.
+        </div>
+    </article>
+    
 </div>
-
-<div class="card">
-<div class="number">5</div>
-LEAN
-</div>
-
-<div class="card">
-<div class="number">4</div>
-CONFLICT
-</div>
-
-<div class="card">
-<div class="number">99</div>
-TOTAL GAMES
-</div>
-
-</div>
-
-
-<section>
-
-<h2>PLAY</h2>
-
-<table>
-<thead>
-<tr>
-<th>Matchup</th>
-<th>Bet</th>
-<th>Spread</th>
-<th>V6.14 Home Margin</th>
-<th>V6 Home Margin</th>
-<th>Market Home Margin</th>
-<th>Edge</th>
-<th>Risk</th>
-<th>Reason</th>
-</tr>
-</thead>
-
-<tbody>
-
-                <tr>
-                    <td>Colorado @ Georgia Tech</td>
-                    <td>Georgia Tech</td>
-                    <td>-7</td>
-                    <td>14.6</td>
-                    <td>11.4</td>
-                    <td>7.0</td>
-                    <td>7.6</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>UCLA @ California</td>
-                    <td>California</td>
-                    <td>-0.75</td>
-                    <td>8.1</td>
-                    <td>2.0</td>
-                    <td>0.8</td>
-                    <td>7.4</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Ball State @ Ohio State</td>
-                    <td>Ball State</td>
-                    <td>+49.5</td>
-                    <td>42.5</td>
-                    <td>41.7</td>
-                    <td>49.5</td>
-                    <td>7.0</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Northern Illinois @ Iowa</td>
-                    <td>Northern Illinois</td>
-                    <td>+30.5</td>
-                    <td>23.8</td>
-                    <td>16.4</td>
-                    <td>30.5</td>
-                    <td>6.7</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Baylor @ Auburn</td>
-                    <td>Auburn</td>
-                    <td>-7</td>
-                    <td>13.7</td>
-                    <td>5.0</td>
-                    <td>7.0</td>
-                    <td>6.7</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Oregon State @ Houston</td>
-                    <td>Oregon State</td>
-                    <td>+18.5</td>
-                    <td>12.7</td>
-                    <td>13.6</td>
-                    <td>18.5</td>
-                    <td>5.8</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>San José State @ Eastern Michigan</td>
-                    <td>Eastern Michigan</td>
-                    <td>-4.5</td>
-                    <td>10.3</td>
-                    <td>3.7</td>
-                    <td>4.5</td>
-                    <td>5.8</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Boise State @ Oregon</td>
-                    <td>Oregon</td>
-                    <td>-24.5</td>
-                    <td>29.8</td>
-                    <td>26.0</td>
-                    <td>24.5</td>
-                    <td>5.3</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Coastal Carolina @ West Virginia</td>
-                    <td>Coastal Carolina</td>
-                    <td>+20.5</td>
-                    <td>15.2</td>
-                    <td>19.1</td>
-                    <td>20.5</td>
-                    <td>5.3</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>UAB @ Illinois</td>
-                    <td>UAB</td>
-                    <td>+27.5</td>
-                    <td>22.3</td>
-                    <td>28.5</td>
-                    <td>27.5</td>
-                    <td>5.2</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Missouri State @ Texas A&amp;M</td>
-                    <td>Missouri State</td>
-                    <td>+39</td>
-                    <td>34.2</td>
-                    <td>32.9</td>
-                    <td>39.0</td>
-                    <td>4.8</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Sacramento State @ Eastern Michigan</td>
-                    <td>Sacramento State</td>
-                    <td>+8.5</td>
-                    <td>4.2</td>
-                    <td>2.8</td>
-                    <td>8.5</td>
-                    <td>4.3</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Florida Atlantic @ Florida</td>
-                    <td>Florida Atlantic</td>
-                    <td>+26.5</td>
-                    <td>22.3</td>
-                    <td>19.8</td>
-                    <td>26.5</td>
-                    <td>4.2</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Wisconsin @ Notre Dame</td>
-                    <td>Notre Dame</td>
-                    <td>-20.5</td>
-                    <td>24.7</td>
-                    <td>11.2</td>
-                    <td>20.5</td>
-                    <td>4.2</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Marshall @ Penn State</td>
-                    <td>Penn State</td>
-                    <td>-24</td>
-                    <td>27.9</td>
-                    <td>17.2</td>
-                    <td>24.0</td>
-                    <td>3.9</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Western Michigan @ Michigan</td>
-                    <td>Michigan</td>
-                    <td>-26.5</td>
-                    <td>29.6</td>
-                    <td>28.0</td>
-                    <td>26.5</td>
-                    <td>3.1</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>East Carolina @ Alabama</td>
-                    <td>East Carolina</td>
-                    <td>+27.5</td>
-                    <td>24.4</td>
-                    <td>18.2</td>
-                    <td>27.5</td>
-                    <td>3.1</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Sam Houston @ Troy</td>
-                    <td>Troy</td>
-                    <td>-15.5</td>
-                    <td>18.2</td>
-                    <td>16.0</td>
-                    <td>15.5</td>
-                    <td>2.7</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Washington State @ Washington</td>
-                    <td>Washington State</td>
-                    <td>+21.5</td>
-                    <td>18.8</td>
-                    <td>20.2</td>
-                    <td>21.5</td>
-                    <td>2.7</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>New Mexico State @ Florida State</td>
-                    <td>New Mexico State</td>
-                    <td>+31</td>
-                    <td>28.3</td>
-                    <td>16.5</td>
-                    <td>31.0</td>
-                    <td>2.7</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Boston College @ Cincinnati</td>
-                    <td>Cincinnati</td>
-                    <td>-7.5</td>
-                    <td>10.0</td>
-                    <td>7.8</td>
-                    <td>7.5</td>
-                    <td>2.5</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>NC State @ Virginia</td>
-                    <td>Virginia</td>
-                    <td>-5.5</td>
-                    <td>8.0</td>
-                    <td>13.1</td>
-                    <td>5.5</td>
-                    <td>2.5</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-
-                <tr>
-                    <td>Memphis @ UNLV</td>
-                    <td>UNLV</td>
-                    <td>-5.5</td>
-                    <td>7.8</td>
-                    <td>8.9</td>
-                    <td>5.5</td>
-                    <td>2.3</td>
-                    <td>NORMAL</td>
-                    <td>Validated 2–8 point edge, model/market winner agreement, normal V6.27 risk.</td>
-                </tr>
-                
-</tbody>
-</table>
 
 </section>
 
 
 <section>
 
-<h2>LEAN</h2>
+<div class="section-title">
 
-<table>
-<thead>
-<tr>
-<th>Matchup</th>
-<th>Bet</th>
-<th>Spread</th>
-<th>V6.14 Home Margin</th>
-<th>V6 Home Margin</th>
-<th>Market Home Margin</th>
-<th>Edge</th>
-<th>Risk</th>
-<th>Reason</th>
-</tr>
-</thead>
+<h2>
+Spread Leans
+</h2>
 
-<tbody>
+<p>
+Models agree on the ATS side, but one model has less than
+a 1-point edge.
+</p>
 
-                <tr>
-                    <td>Tulane @ Duke</td>
-                    <td>Tulane</td>
-                    <td>+10</td>
-                    <td>2.6</td>
-                    <td>-3.3</td>
-                    <td>10.0</td>
-                    <td>7.4</td>
-                    <td>WATCH</td>
-                    <td>Validated edge range, but V6.27 has a mild internal model warning.</td>
-                </tr>
-                
+</div>
 
-                <tr>
-                    <td>Western Kentucky @ Nevada</td>
-                    <td>Nevada</td>
-                    <td>+3</td>
-                    <td>-1.8</td>
-                    <td>-4.4</td>
-                    <td>-3.0</td>
-                    <td>1.2</td>
-                    <td>NORMAL</td>
-                    <td>Same-direction pricing edge, but below the PLAY threshold.</td>
-                </tr>
-                
+<div class="cards">
 
-                <tr>
-                    <td>Wyoming @ Colorado State</td>
-                    <td>Wyoming</td>
-                    <td>+4</td>
-                    <td>2.9</td>
-                    <td>2.5</td>
-                    <td>4.0</td>
-                    <td>1.1</td>
-                    <td>NORMAL</td>
-                    <td>Same-direction pricing edge, but below the PLAY threshold.</td>
-                </tr>
-                
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">LEAN</div>
+                <h3>Sam Houston @ Troy</h3>
+            </div>
 
-                <tr>
-                    <td>San José State @ USC</td>
-                    <td>San José State</td>
-                    <td>+35.5</td>
-                    <td>34.4</td>
-                    <td>25.9</td>
-                    <td>35.5</td>
-                    <td>1.1</td>
-                    <td>NORMAL</td>
-                    <td>Same-direction pricing edge, but below the PLAY threshold.</td>
-                </tr>
-                
+            <div class="pick">
+                Troy -15.5
+            </div>
+        </div>
 
-                <tr>
-                    <td>Massachusetts @ Rutgers</td>
-                    <td>Massachusetts</td>
-                    <td>+30.5</td>
-                    <td>29.5</td>
-                    <td>24.9</td>
-                    <td>30.5</td>
-                    <td>1.0</td>
-                    <td>NORMAL</td>
-                    <td>Same-direction pricing edge, but below the PLAY threshold.</td>
-                </tr>
-                
-</tbody>
-</table>
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+15.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+18.23</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+16.00</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>0.50</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+2.73</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+0.50</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>2.23</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, but at least one model edge is below 1.0.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">LEAN</div>
+                <h3>Fresno State @ USC</h3>
+            </div>
+
+            <div class="pick">
+                Fresno State 23.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+23.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+23.13</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+11.68</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>0.37</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>-0.37</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>-11.82</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>11.45</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, but at least one model edge is below 1.0.
+        </div>
+    </article>
+    
+    <article class="card spread-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">LEAN</div>
+                <h3>Boston College @ Cincinnati</h3>
+            </div>
+
+            <div class="pick">
+                Cincinnati -7.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Current Market</span>
+                <strong>+7.5</strong>
+            </div>
+
+            <div>
+                <span>V6.14 Margin</span>
+                <strong>+10.04</strong>
+            </div>
+
+            <div>
+                <span>V6 Margin</span>
+                <strong>+7.80</strong>
+            </div>
+
+            <div>
+                <span>Minimum Edge</span>
+                <strong>0.30</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V6.14 Edge</span>
+                <strong>+2.54</strong>
+            </div>
+
+            <div>
+                <span>V6 Edge</span>
+                <strong>+0.30</strong>
+            </div>
+
+            <div>
+                <span>Edge Gap</span>
+                <strong>2.24</strong>
+            </div>
+
+            <div>
+                <span>Regime</span>
+                <strong>NORMAL_SPREAD</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            Same ATS side, but at least one model edge is below 1.0.
+        </div>
+    </article>
+    
+</div>
 
 </section>
 
 
 <section>
 
-<h2>CONFLICT / REVIEW</h2>
+<div class="section-title">
 
-<table>
-<thead>
-<tr>
-<th>Matchup</th>
-<th>Edge Side</th>
-<th>Spread</th>
-<th>V6.14 Home Margin</th>
-<th>V6 Home Margin</th>
-<th>Market Home Margin</th>
-<th>Raw Edge</th>
-<th>Risk</th>
-<th>Reason</th>
-</tr>
-</thead>
+<h2>
+Validated Total Plays
+</h2>
 
-<tbody>
+<p>
+Locked V6.44 total rules using the V6.33 ensemble.
+</p>
 
-                <tr>
-                    <td>Oklahoma State @ Tulsa</td>
-                    <td></td>
-                    <td></td>
-                    <td>5.9</td>
-                    <td>-5.0</td>
-                    <td>-12.5</td>
-                    <td>18.4</td>
-                    <td>MODEL_CONTRADICTION</td>
-                    <td>Directional/model contradiction; raw market edge is not trusted.</td>
-                </tr>
-                
+</div>
 
-                <tr>
-                    <td>Toledo @ Michigan State</td>
-                    <td></td>
-                    <td></td>
-                    <td>-4.2</td>
-                    <td>4.3</td>
-                    <td>11.5</td>
-                    <td>15.7</td>
-                    <td>HIGH_CONFLICT</td>
-                    <td>Directional/model contradiction; raw market edge is not trusted.</td>
-                </tr>
-                
+<div class="cards">
 
-                <tr>
-                    <td>Hawai&#x27;i @ Stanford</td>
-                    <td></td>
-                    <td></td>
-                    <td>-0.2</td>
-                    <td>14.3</td>
-                    <td>4.0</td>
-                    <td>4.2</td>
-                    <td>MODEL_CONTRADICTION</td>
-                    <td>Directional/model contradiction; raw market edge is not trusted.</td>
-                </tr>
-                
+    <article class="card total-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">TOTAL_PLAY_UNDER_SECONDARY</div>
+                <h3>Oklahoma State @ Tulsa</h3>
+            </div>
 
-                <tr>
-                    <td>SMU @ Florida State</td>
-                    <td></td>
-                    <td></td>
-                    <td>2.6</td>
-                    <td>3.2</td>
-                    <td>-1.5</td>
-                    <td>4.1</td>
-                    <td>NORMAL</td>
-                    <td>Directional/model contradiction; raw market edge is not trusted.</td>
-                </tr>
-                
-</tbody>
-</table>
+            <div class="pick">
+                UNDER 60.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Market Total</span>
+                <strong>60.5</strong>
+            </div>
+
+            <div>
+                <span>Model Total</span>
+                <strong>51.91</strong>
+            </div>
+
+            <div>
+                <span>Total Edge</span>
+                <strong>-8.59</strong>
+            </div>
+
+            <div>
+                <span>Agreement</span>
+                <strong>3/3 UNDER</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V3</span>
+                <strong>50.60</strong>
+            </div>
+
+            <div>
+                <span>Direct</span>
+                <strong>52.23</strong>
+            </div>
+
+            <div>
+                <span>Scores</span>
+                <strong>53.32</strong>
+            </div>
+
+            <div>
+                <span>Component Range</span>
+                <strong>2.72</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            UNDER edge 8.59, 3/3 UNDER, range 2.72
+        </div>
+    </article>
+    
+    <article class="card total-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">TOTAL_PLAY_UNDER_SECONDARY</div>
+                <h3>Arkansas-Pine Bluff @ Missouri</h3>
+            </div>
+
+            <div class="pick">
+                UNDER 60.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Market Total</span>
+                <strong>60.5</strong>
+            </div>
+
+            <div>
+                <span>Model Total</span>
+                <strong>53.20</strong>
+            </div>
+
+            <div>
+                <span>Total Edge</span>
+                <strong>-7.30</strong>
+            </div>
+
+            <div>
+                <span>Agreement</span>
+                <strong>3/3 UNDER</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V3</span>
+                <strong>52.00</strong>
+            </div>
+
+            <div>
+                <span>Direct</span>
+                <strong>53.26</strong>
+            </div>
+
+            <div>
+                <span>Scores</span>
+                <strong>54.75</strong>
+            </div>
+
+            <div>
+                <span>Component Range</span>
+                <strong>2.75</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            UNDER edge 7.30, 3/3 UNDER, range 2.75
+        </div>
+    </article>
+    
+    <article class="card total-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">TOTAL_PLAY_UNDER_SECONDARY</div>
+                <h3>Murray State @ Middle Tennessee</h3>
+            </div>
+
+            <div class="pick">
+                UNDER 60.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Market Total</span>
+                <strong>60.5</strong>
+            </div>
+
+            <div>
+                <span>Model Total</span>
+                <strong>54.73</strong>
+            </div>
+
+            <div>
+                <span>Total Edge</span>
+                <strong>-5.77</strong>
+            </div>
+
+            <div>
+                <span>Agreement</span>
+                <strong>3/3 UNDER</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V3</span>
+                <strong>55.60</strong>
+            </div>
+
+            <div>
+                <span>Direct</span>
+                <strong>55.48</strong>
+            </div>
+
+            <div>
+                <span>Scores</span>
+                <strong>52.84</strong>
+            </div>
+
+            <div>
+                <span>Component Range</span>
+                <strong>2.76</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            UNDER edge 5.77, 3/3 UNDER, range 2.76
+        </div>
+    </article>
+    
+    <article class="card total-card">
+        <div class="card-top">
+            <div>
+                <div class="badge">TOTAL_PLAY_UNDER_SECONDARY</div>
+                <h3>Texas State @ Texas</h3>
+            </div>
+
+            <div class="pick">
+                UNDER 59.5
+            </div>
+        </div>
+
+        <div class="metric-grid">
+            <div>
+                <span>Market Total</span>
+                <strong>59.5</strong>
+            </div>
+
+            <div>
+                <span>Model Total</span>
+                <strong>54.12</strong>
+            </div>
+
+            <div>
+                <span>Total Edge</span>
+                <strong>-5.38</strong>
+            </div>
+
+            <div>
+                <span>Agreement</span>
+                <strong>3/3 UNDER</strong>
+            </div>
+        </div>
+
+        <div class="metric-grid secondary">
+            <div>
+                <span>V3</span>
+                <strong>55.50</strong>
+            </div>
+
+            <div>
+                <span>Direct</span>
+                <strong>53.41</strong>
+            </div>
+
+            <div>
+                <span>Scores</span>
+                <strong>53.00</strong>
+            </div>
+
+            <div>
+                <span>Component Range</span>
+                <strong>2.50</strong>
+            </div>
+        </div>
+
+        <div class="reason">
+            UNDER edge 5.38, 3/3 UNDER, range 2.50
+        </div>
+    </article>
+    
+</div>
 
 </section>
 
 
-<div class="footer">
+<section>
 
-Model: V6.14<br>
-Risk layer: V6.27<br>
-Betting policy: V6.29<br>
-Board: V6.30
+<div class="section-title">
 
-<br><br>
+<h2>
+Full Week 1 Board
+</h2>
 
-For research/entertainment purposes. Sports betting involves risk.
+<p>
+All 99 modeled games.
+</p>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Away</th>
+<th>Home</th>
+<th>Spread Status</th>
+<th>Spread Pick</th>
+<th>V6.14 Edge</th>
+<th>V6 Edge</th>
+<th>Total Pick</th>
+<th>Market Total</th>
+<th>Model Total</th>
+<th>Total Edge</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+
+            <tr>
+                <td>Colorado</td>
+                <td>Georgia Tech</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Georgia Tech
+                    -7.0
+                </td>
+
+                <td>+7.63</td>
+                <td>+4.35</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>54.61</td>
+                <td>+3.11</td>
+            </tr>
+            
+
+            <tr>
+                <td>UCLA</td>
+                <td>California</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    California
+                    -0.8
+                </td>
+
+                <td>+7.39</td>
+                <td>+1.22</td>
+
+                <td></td>
+
+                <td>55.0</td>
+                <td>53.86</td>
+                <td>-1.14</td>
+            </tr>
+            
+
+            <tr>
+                <td>Ball State</td>
+                <td>Ohio State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-7.01</td>
+                <td>-7.85</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>53.25</td>
+                <td>-3.25</td>
+            </tr>
+            
+
+            <tr>
+                <td>Northern Illinois</td>
+                <td>Iowa</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-6.74</td>
+                <td>-14.08</td>
+
+                <td></td>
+
+                <td>45.5</td>
+                <td>46.93</td>
+                <td>+1.43</td>
+            </tr>
+            
+
+            <tr>
+                <td>Baylor</td>
+                <td>Auburn</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+6.73</td>
+                <td>-2.00</td>
+
+                <td></td>
+
+                <td>60.5</td>
+                <td>53.41</td>
+                <td>-7.09</td>
+            </tr>
+            
+
+            <tr>
+                <td>Oregon State</td>
+                <td>Houston</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Oregon State
+                    18.5
+                </td>
+
+                <td>-5.81</td>
+                <td>-4.89</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>48.81</td>
+                <td>-1.69</td>
+            </tr>
+            
+
+            <tr>
+                <td>San José State</td>
+                <td>Eastern Michigan</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+5.81</td>
+                <td>-0.81</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>55.03</td>
+                <td>+1.53</td>
+            </tr>
+            
+
+            <tr>
+                <td>Boise State</td>
+                <td>Oregon</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+5.34</td>
+                <td>+1.45</td>
+
+                <td></td>
+
+                <td>52.0</td>
+                <td>52.64</td>
+                <td>+0.64</td>
+            </tr>
+            
+
+            <tr>
+                <td>Coastal Carolina</td>
+                <td>West Virginia</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Coastal Carolina
+                    20.5
+                </td>
+
+                <td>-5.32</td>
+                <td>-1.37</td>
+
+                <td></td>
+
+                <td>58.0</td>
+                <td>55.60</td>
+                <td>-2.40</td>
+            </tr>
+            
+
+            <tr>
+                <td>UAB</td>
+                <td>Illinois</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-5.20</td>
+                <td>+0.96</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>54.14</td>
+                <td>-2.36</td>
+            </tr>
+            
+
+            <tr>
+                <td>Missouri State</td>
+                <td>Texas A&amp;M</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-4.79</td>
+                <td>-6.07</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>54.58</td>
+                <td>+2.08</td>
+            </tr>
+            
+
+            <tr>
+                <td>Sacramento State</td>
+                <td>Eastern Michigan</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Sacramento State
+                    8.5
+                </td>
+
+                <td>-4.28</td>
+                <td>-5.67</td>
+
+                <td></td>
+
+                <td>53.0</td>
+                <td>55.89</td>
+                <td>+2.89</td>
+            </tr>
+            
+
+            <tr>
+                <td>Florida Atlantic</td>
+                <td>Florida</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-4.23</td>
+                <td>-6.66</td>
+
+                <td></td>
+
+                <td>58.5</td>
+                <td>53.08</td>
+                <td>-5.42</td>
+            </tr>
+            
+
+            <tr>
+                <td>Wisconsin</td>
+                <td>Notre Dame</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+4.19</td>
+                <td>-9.30</td>
+
+                <td></td>
+
+                <td>47.5</td>
+                <td>51.00</td>
+                <td>+3.50</td>
+            </tr>
+            
+
+            <tr>
+                <td>Marshall</td>
+                <td>Penn State</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+3.94</td>
+                <td>-6.77</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>52.83</td>
+                <td>-1.67</td>
+            </tr>
+            
+
+            <tr>
+                <td>Western Michigan</td>
+                <td>Michigan</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+3.09</td>
+                <td>+1.50</td>
+
+                <td></td>
+
+                <td>47.5</td>
+                <td>48.92</td>
+                <td>+1.42</td>
+            </tr>
+            
+
+            <tr>
+                <td>East Carolina</td>
+                <td>Alabama</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-3.05</td>
+                <td>-9.31</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>51.64</td>
+                <td>-2.86</td>
+            </tr>
+            
+
+            <tr>
+                <td>Sam Houston</td>
+                <td>Troy</td>
+
+                <td>LEAN</td>
+
+                <td>
+                    Troy
+                    -15.5
+                </td>
+
+                <td>+2.73</td>
+                <td>+0.50</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>50.77</td>
+                <td>-0.73</td>
+            </tr>
+            
+
+            <tr>
+                <td>Washington State</td>
+                <td>Washington</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Washington State
+                    21.5
+                </td>
+
+                <td>-2.72</td>
+                <td>-1.32</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>48.90</td>
+                <td>-1.60</td>
+            </tr>
+            
+
+            <tr>
+                <td>New Mexico State</td>
+                <td>Florida State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-2.68</td>
+                <td>-14.47</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>51.88</td>
+                <td>-1.62</td>
+            </tr>
+            
+
+            <tr>
+                <td>Boston College</td>
+                <td>Cincinnati</td>
+
+                <td>LEAN</td>
+
+                <td>
+                    Cincinnati
+                    -7.5
+                </td>
+
+                <td>+2.54</td>
+                <td>+0.30</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>54.70</td>
+                <td>+0.20</td>
+            </tr>
+            
+
+            <tr>
+                <td>NC State</td>
+                <td>Virginia</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Virginia
+                    -5.5
+                </td>
+
+                <td>+2.47</td>
+                <td>+7.61</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>50.47</td>
+                <td>-4.03</td>
+            </tr>
+            
+
+            <tr>
+                <td>Memphis</td>
+                <td>UNLV</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    UNLV
+                    -5.5
+                </td>
+
+                <td>+2.35</td>
+                <td>+3.38</td>
+
+                <td></td>
+
+                <td>59.0</td>
+                <td>56.95</td>
+                <td>-2.05</td>
+            </tr>
+            
+
+            <tr>
+                <td>Tulane</td>
+                <td>Duke</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Tulane
+                    10.0
+                </td>
+
+                <td>-7.41</td>
+                <td>-13.30</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>54.38</td>
+                <td>+1.88</td>
+            </tr>
+            
+
+            <tr>
+                <td>Western Kentucky</td>
+                <td>Nevada</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+1.24</td>
+                <td>-1.36</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>48.29</td>
+                <td>-4.21</td>
+            </tr>
+            
+
+            <tr>
+                <td>Wyoming</td>
+                <td>Colorado State</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Wyoming
+                    4.0
+                </td>
+
+                <td>-1.10</td>
+                <td>-1.48</td>
+
+                <td></td>
+
+                <td>48.5</td>
+                <td>46.54</td>
+                <td>-1.96</td>
+            </tr>
+            
+
+            <tr>
+                <td>San José State</td>
+                <td>USC</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-1.07</td>
+                <td>-9.61</td>
+
+                <td></td>
+
+                <td>58.5</td>
+                <td>57.14</td>
+                <td>-1.36</td>
+            </tr>
+            
+
+            <tr>
+                <td>Massachusetts</td>
+                <td>Rutgers</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-1.04</td>
+                <td>-5.61</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>55.34</td>
+                <td>+0.84</td>
+            </tr>
+            
+
+            <tr>
+                <td>Oklahoma State</td>
+                <td>Tulsa</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Tulsa
+                    12.5
+                </td>
+
+                <td>+18.36</td>
+                <td>+7.48</td>
+
+                <td>UNDER 60.5</td>
+
+                <td>60.5</td>
+                <td>51.91</td>
+                <td>-8.59</td>
+            </tr>
+            
+
+            <tr>
+                <td>Toledo</td>
+                <td>Michigan State</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Toledo
+                    11.5
+                </td>
+
+                <td>-15.68</td>
+                <td>-7.20</td>
+
+                <td></td>
+
+                <td>49.5</td>
+                <td>50.79</td>
+                <td>+1.29</td>
+            </tr>
+            
+
+            <tr>
+                <td>Hawai&#x27;i</td>
+                <td>Stanford</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-4.25</td>
+                <td>+10.28</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>49.59</td>
+                <td>-0.91</td>
+            </tr>
+            
+
+            <tr>
+                <td>SMU</td>
+                <td>Florida State</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Florida State
+                    1.5
+                </td>
+
+                <td>+4.08</td>
+                <td>+4.69</td>
+
+                <td></td>
+
+                <td>53.2</td>
+                <td>49.36</td>
+                <td>-3.89</td>
+            </tr>
+            
+
+            <tr>
+                <td>Eastern Illinois</td>
+                <td>Minnesota</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-21.18</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>50.23</td>
+                <td>-1.27</td>
+            </tr>
+            
+
+            <tr>
+                <td>Long Island University</td>
+                <td>Kansas</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-19.45</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>49.91</td>
+                <td>-2.59</td>
+            </tr>
+            
+
+            <tr>
+                <td>Bryant</td>
+                <td>Army</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-19.37</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>49.43</td>
+                <td>-2.07</td>
+            </tr>
+            
+
+            <tr>
+                <td>Bethune-Cookman</td>
+                <td>UCF</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-17.88</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>53.71</td>
+                <td>-1.79</td>
+            </tr>
+            
+
+            <tr>
+                <td>New Hampshire</td>
+                <td>Syracuse</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-17.85</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>57.5</td>
+                <td>52.42</td>
+                <td>-5.08</td>
+            </tr>
+            
+
+            <tr>
+                <td>North Texas</td>
+                <td>Indiana</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-16.97</td>
+                <td>-18.59</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>55.34</td>
+                <td>-0.16</td>
+            </tr>
+            
+
+            <tr>
+                <td>The Citadel</td>
+                <td>Charlotte</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-10.35</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>45.5</td>
+                <td>48.92</td>
+                <td>+3.42</td>
+            </tr>
+            
+
+            <tr>
+                <td>Arkansas-Pine Bluff</td>
+                <td>Missouri</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-15.07</td>
+                <td>—</td>
+
+                <td>UNDER 60.5</td>
+
+                <td>60.5</td>
+                <td>53.20</td>
+                <td>-7.30</td>
+            </tr>
+            
+
+            <tr>
+                <td>Liberty</td>
+                <td>James Madison</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    James Madison
+                    -6.5
+                </td>
+
+                <td>+14.38</td>
+                <td>+3.73</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>51.97</td>
+                <td>+0.47</td>
+            </tr>
+            
+
+            <tr>
+                <td>Maine</td>
+                <td>App State</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-13.75</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>50.97</td>
+                <td>-0.53</td>
+            </tr>
+            
+
+            <tr>
+                <td>Norfolk State</td>
+                <td>Old Dominion</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-13.73</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>55.28</td>
+                <td>-0.22</td>
+            </tr>
+            
+
+            <tr>
+                <td>Duquesne</td>
+                <td>Air Force</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-17.61</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>55.11</td>
+                <td>-1.39</td>
+            </tr>
+            
+
+            <tr>
+                <td>Furman</td>
+                <td>Tennessee</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-14.45</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>66.5</td>
+                <td>58.32</td>
+                <td>-8.18</td>
+            </tr>
+            
+
+            <tr>
+                <td>Louisville</td>
+                <td>Ole Miss</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Ole Miss
+                    -6.5
+                </td>
+
+                <td>+13.39</td>
+                <td>+14.72</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>50.24</td>
+                <td>-5.26</td>
+            </tr>
+            
+
+            <tr>
+                <td>VMI</td>
+                <td>Virginia Tech</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-13.17</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>57.5</td>
+                <td>53.52</td>
+                <td>-3.98</td>
+            </tr>
+            
+
+            <tr>
+                <td>Arkansas State</td>
+                <td>Memphis</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Memphis
+                    -10.5
+                </td>
+
+                <td>+12.70</td>
+                <td>+12.61</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>51.54</td>
+                <td>-3.96</td>
+            </tr>
+            
+
+            <tr>
+                <td>Tennessee State</td>
+                <td>Georgia</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-11.46</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>51.91</td>
+                <td>-4.59</td>
+            </tr>
+            
+
+            <tr>
+                <td>Texas State</td>
+                <td>Texas</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-12.21</td>
+                <td>-12.30</td>
+
+                <td>UNDER 59.5</td>
+
+                <td>59.5</td>
+                <td>54.12</td>
+                <td>-5.38</td>
+            </tr>
+            
+
+            <tr>
+                <td>Alcorn State</td>
+                <td>Southern Miss</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-9.86</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>52.71</td>
+                <td>+0.21</td>
+            </tr>
+            
+
+            <tr>
+                <td>Northern Arizona</td>
+                <td>Arizona</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-10.06</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>57.5</td>
+                <td>56.13</td>
+                <td>-1.37</td>
+            </tr>
+            
+
+            <tr>
+                <td>Ohio</td>
+                <td>Nebraska</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Ohio
+                    23.5
+                </td>
+
+                <td>-9.93</td>
+                <td>-16.42</td>
+
+                <td></td>
+
+                <td>47.5</td>
+                <td>52.26</td>
+                <td>+4.76</td>
+            </tr>
+            
+
+            <tr>
+                <td>UTEP</td>
+                <td>Oklahoma</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-8.80</td>
+                <td>-14.50</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>47.79</td>
+                <td>-2.71</td>
+            </tr>
+            
+
+            <tr>
+                <td>UNLV</td>
+                <td>Hawai&#x27;i</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    UNLV
+                    -1.5
+                </td>
+
+                <td>-8.59</td>
+                <td>-18.24</td>
+
+                <td></td>
+
+                <td>58.5</td>
+                <td>56.70</td>
+                <td>-1.80</td>
+            </tr>
+            
+
+            <tr>
+                <td>Florida International</td>
+                <td>South Florida</td>
+
+                <td>PASS_MODEL_CONFLICT</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+8.42</td>
+                <td>-0.65</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>57.84</td>
+                <td>+3.34</td>
+            </tr>
+            
+
+            <tr>
+                <td>South Dakota State</td>
+                <td>Northwestern</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+8.36</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>46.5</td>
+                <td>48.70</td>
+                <td>+2.20</td>
+            </tr>
+            
+
+            <tr>
+                <td>Miami</td>
+                <td>Stanford</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Stanford
+                    23.5
+                </td>
+
+                <td>+8.21</td>
+                <td>+8.39</td>
+
+                <td></td>
+
+                <td>49.5</td>
+                <td>49.70</td>
+                <td>+0.20</td>
+            </tr>
+            
+
+            <tr>
+                <td>UAlbany</td>
+                <td>Buffalo</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-7.15</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>48.5</td>
+                <td>50.15</td>
+                <td>+1.65</td>
+            </tr>
+            
+
+            <tr>
+                <td>West Georgia</td>
+                <td>Kennesaw State</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+7.13</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>52.34</td>
+                <td>-1.16</td>
+            </tr>
+            
+
+            <tr>
+                <td>Indiana State</td>
+                <td>Purdue</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-7.08</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>52.96</td>
+                <td>-3.54</td>
+            </tr>
+            
+
+            <tr>
+                <td>Fordham</td>
+                <td>North Dakota State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-9.97</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>57.5</td>
+                <td>53.56</td>
+                <td>-3.94</td>
+            </tr>
+            
+
+            <tr>
+                <td>Merrimack</td>
+                <td>Delaware</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-5.22</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>57.78</td>
+                <td>+1.28</td>
+            </tr>
+            
+
+            <tr>
+                <td>Lafayette</td>
+                <td>UConn</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+6.12</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>58.19</td>
+                <td>+1.69</td>
+            </tr>
+            
+
+            <tr>
+                <td>North Carolina A&amp;T</td>
+                <td>Georgia State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+4.60</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>53.40</td>
+                <td>-2.10</td>
+            </tr>
+            
+
+            <tr>
+                <td>North Carolina</td>
+                <td>TCU</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    North Carolina
+                    6.5
+                </td>
+
+                <td>-4.53</td>
+                <td>-11.96</td>
+
+                <td></td>
+
+                <td>49.0</td>
+                <td>49.67</td>
+                <td>+0.67</td>
+            </tr>
+            
+
+            <tr>
+                <td>Abilene Christian</td>
+                <td>Texas Tech</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-4.41</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>58.5</td>
+                <td>52.94</td>
+                <td>-5.56</td>
+            </tr>
+            
+
+            <tr>
+                <td>Jacksonville State</td>
+                <td>North Dakota State</td>
+
+                <td>PLAY</td>
+
+                <td>
+                    Jacksonville State
+                    7.5
+                </td>
+
+                <td>-3.22</td>
+                <td>-11.63</td>
+
+                <td></td>
+
+                <td>48.5</td>
+                <td>52.88</td>
+                <td>+4.38</td>
+            </tr>
+            
+
+            <tr>
+                <td>Southeast Missouri State</td>
+                <td>Iowa State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-2.32</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>50.46</td>
+                <td>-2.04</td>
+            </tr>
+            
+
+            <tr>
+                <td>Youngstown State</td>
+                <td>Kentucky</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.16</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>62.5</td>
+                <td>54.27</td>
+                <td>-8.23</td>
+            </tr>
+            
+
+            <tr>
+                <td>Tarleton State</td>
+                <td>Bowling Green</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+5.04</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>51.91</td>
+                <td>+1.41</td>
+            </tr>
+            
+
+            <tr>
+                <td>Idaho</td>
+                <td>Utah</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-1.93</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>57.5</td>
+                <td>55.99</td>
+                <td>-1.51</td>
+            </tr>
+            
+
+            <tr>
+                <td>Kent State</td>
+                <td>South Carolina</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+0.92</td>
+                <td>-0.04</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>50.17</td>
+                <td>-2.33</td>
+            </tr>
+            
+
+            <tr>
+                <td>North Alabama</td>
+                <td>Arkansas</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.89</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>61.5</td>
+                <td>61.22</td>
+                <td>-0.28</td>
+            </tr>
+            
+
+            <tr>
+                <td>Austin Peay</td>
+                <td>Vanderbilt</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+2.37</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>60.5</td>
+                <td>61.01</td>
+                <td>+0.51</td>
+            </tr>
+            
+
+            <tr>
+                <td>Rhode Island</td>
+                <td>Temple</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+1.69</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>56.10</td>
+                <td>+5.60</td>
+            </tr>
+            
+
+            <tr>
+                <td>UL Monroe</td>
+                <td>Mississippi State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.53</td>
+                <td>-8.01</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>55.85</td>
+                <td>+0.35</td>
+            </tr>
+            
+
+            <tr>
+                <td>Fresno State</td>
+                <td>USC</td>
+
+                <td>LEAN</td>
+
+                <td>
+                    Fresno State
+                    23.5
+                </td>
+
+                <td>-0.37</td>
+                <td>-11.82</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>52.76</td>
+                <td>+1.26</td>
+            </tr>
+            
+
+            <tr>
+                <td>Akron</td>
+                <td>Wake Forest</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.25</td>
+                <td>-2.48</td>
+
+                <td></td>
+
+                <td>49.5</td>
+                <td>50.58</td>
+                <td>+1.08</td>
+            </tr>
+            
+
+            <tr>
+                <td>Central Michigan</td>
+                <td>New Mexico</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.22</td>
+                <td>+3.16</td>
+
+                <td></td>
+
+                <td>49.5</td>
+                <td>50.23</td>
+                <td>+0.73</td>
+            </tr>
+            
+
+            <tr>
+                <td>Clemson</td>
+                <td>LSU</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+0.02</td>
+                <td>+2.74</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>44.90</td>
+                <td>-5.60</td>
+            </tr>
+            
+
+            <tr>
+                <td>Miami (OH)</td>
+                <td>Pittsburgh</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.01</td>
+                <td>-4.80</td>
+
+                <td></td>
+
+                <td>50.5</td>
+                <td>50.17</td>
+                <td>-0.33</td>
+            </tr>
+            
+
+            <tr>
+                <td>Utah Tech</td>
+                <td>BYU</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-14.43</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>53.22</td>
+                <td>-2.28</td>
+            </tr>
+            
+
+            <tr>
+                <td>Mississippi Valley State</td>
+                <td>Sacramento State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-5.26</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>55.5</td>
+                <td>55.67</td>
+                <td>+0.17</td>
+            </tr>
+            
+
+            <tr>
+                <td>Morgan State</td>
+                <td>Arizona State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-12.83</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>49.67</td>
+                <td>-2.83</td>
+            </tr>
+            
+
+            <tr>
+                <td>Hampton</td>
+                <td>Maryland</td>
+
+                <td>NO_MARKET</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>—</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>—</td>
+                <td>54.36</td>
+                <td>—</td>
+            </tr>
+            
+
+            <tr>
+                <td>Eastern Kentucky</td>
+                <td>Jacksonville State</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>+8.08</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>54.5</td>
+                <td>53.66</td>
+                <td>-0.84</td>
+            </tr>
+            
+
+            <tr>
+                <td>Portland State</td>
+                <td>San Diego State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-13.92</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>56.5</td>
+                <td>51.72</td>
+                <td>-4.78</td>
+            </tr>
+            
+
+            <tr>
+                <td>Northwestern State</td>
+                <td>Louisiana Tech</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-14.97</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>55.29</td>
+                <td>+1.79</td>
+            </tr>
+            
+
+            <tr>
+                <td>Nicholls</td>
+                <td>Kansas State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-16.19</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>52.03</td>
+                <td>-1.47</td>
+            </tr>
+            
+
+            <tr>
+                <td>Murray State</td>
+                <td>Middle Tennessee</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.73</td>
+                <td>—</td>
+
+                <td>UNDER 60.5</td>
+
+                <td>60.5</td>
+                <td>54.73</td>
+                <td>-5.77</td>
+            </tr>
+            
+
+            <tr>
+                <td>Houston Christian</td>
+                <td>Rice</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-1.12</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>47.5</td>
+                <td>51.12</td>
+                <td>+3.62</td>
+            </tr>
+            
+
+            <tr>
+                <td>Charleston Southern</td>
+                <td>Georgia Southern</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-5.41</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>52.5</td>
+                <td>53.33</td>
+                <td>+0.83</td>
+            </tr>
+            
+
+            <tr>
+                <td>Mercyhurst</td>
+                <td>New Mexico State</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-6.20</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>49.18</td>
+                <td>-2.32</td>
+            </tr>
+            
+
+            <tr>
+                <td>Idaho State</td>
+                <td>Utah State</td>
+
+                <td>PASS_NO_EDGE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-0.13</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>61.5</td>
+                <td>58.11</td>
+                <td>-3.39</td>
+            </tr>
+            
+
+            <tr>
+                <td>UT Rio Grande Valley</td>
+                <td>UTSA</td>
+
+                <td>NO_MARKET</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>—</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>—</td>
+                <td>58.39</td>
+                <td>—</td>
+            </tr>
+            
+
+            <tr>
+                <td>Lamar</td>
+                <td>Louisiana</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-4.45</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>49.5</td>
+                <td>50.27</td>
+                <td>+0.77</td>
+            </tr>
+            
+
+            <tr>
+                <td>Towson</td>
+                <td>Navy</td>
+
+                <td>PASS_EXTREME_SPREAD</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-19.87</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>53.5</td>
+                <td>53.30</td>
+                <td>-0.20</td>
+            </tr>
+            
+
+            <tr>
+                <td>SE Louisiana</td>
+                <td>South Alabama</td>
+
+                <td>PASS_UNAVAILABLE</td>
+
+                <td>
+                    
+                    
+                </td>
+
+                <td>-3.57</td>
+                <td>—</td>
+
+                <td></td>
+
+                <td>51.5</td>
+                <td>54.15</td>
+                <td>+2.65</td>
+            </tr>
+            
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<div class="note">
+
+Spread PLAY status uses V6.49's historically audited Week 1 rules.
+Games at or above a 24.5-point market spread are excluded from
+spread PLAY status. Total PLAY status remains governed by the
+locked V6.44 total architecture.
+
+</div>
+
+
+<footer>
+
+Model outputs are analytical estimates, not guarantees.
+Sports betting involves risk and sportsbook lines can move after
+this page is generated.
+
+</footer>
 
 </div>
 
 </body>
+
 </html>
